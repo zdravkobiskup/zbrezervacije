@@ -2,7 +2,7 @@
 
 - [x] Dodati podatke obrta, kontakt, završnu oznaku autorskih prava, cijenu za pružatelje i besplatno korištenje za korisnike te ugovornu napomenu o kolačićima/GDPR-u.
 - [ ] Dopuniti OIB obrta — čeka podatak korisnika.
-- [ ] Navesti razdoblje naplate cijene 300 € s PDV-om — čeka odgovor korisnika.
+- [x] Označiti cijenu od 300 € s PDV-om kao godišnju; provjereno na početnoj stranici i pri registraciji, 3 testa prolaze.
 
 - [x] Automatski predložiti ranije klijente od prvog slova i popuniti dostupne kontakte; 4 testa i provjera odabira na probnim podacima prolaze, stvarni salon nije dostupan prijavljenom računu.
 
