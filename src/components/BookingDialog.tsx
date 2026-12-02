@@ -11,6 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format } from "date-fns";
 import { hr } from "date-fns/locale";
 import { cn } from "@/lib/utils";
+import { formatInTimeZone } from "date-fns-tz";
+import { availableAppointments, workingHours, type BusyAppointment, type SlotEmployee } from "../../supabase/functions/_shared/appointment-slots";
 
 interface Service {
   id: string;
@@ -27,6 +29,8 @@ interface Employee {
   id: string;
   name: string;
   color: string;
+  working_hours: SlotEmployee["working_hours"];
+  group_hours?: SlotEmployee["group_hours"];
 }
 
 interface BookingDialogProps {
@@ -37,15 +41,10 @@ interface BookingDialogProps {
     name: string;
     working_hours?: any;
   };
+  initialBooking?: { serviceId: string; employeeId: string | null; date: string; time: string };
 }
 
-const timeSlots = Array.from({ length: 28 }, (_, i) => {
-  const hour = Math.floor(i / 2) + 8;
-  const minute = i % 2 === 0 ? "00" : "30";
-  return `${hour.toString().padStart(2, "0")}:${minute}`;
-});
-
-const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => {
+const BookingDialog = ({ open, onOpenChange, business, initialBooking }: BookingDialogProps) => {
   const [services, setServices] = useState<Service[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [loading, setLoading] = useState(false);
@@ -54,13 +53,21 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState<string>("");
   const [notes, setNotes] = useState("");
-  const [bookedSlots, setBookedSlots] = useState<string[]>([]);
+  const [busyAppointments, setBusyAppointments] = useState<BusyAppointment[]>([]);
+  const [availabilityLoading, setAvailabilityLoading] = useState(true);
+  const [availabilityError, setAvailabilityError] = useState(false);
 
   useEffect(() => {
     if (open) {
+      if (initialBooking) {
+        setSelectedService(initialBooking.serviceId);
+        setSelectedEmployee(initialBooking.employeeId ?? "");
+        setSelectedDate(new Date(`${initialBooking.date}T12:00:00`));
+        setSelectedTime(initialBooking.time);
+      }
       loadServices();
       loadEmployees();
-      setBookedSlots([]);
+      setBusyAppointments([]);
     }
   }, [open, business.id]);
 
@@ -115,14 +122,14 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
 
   const loadEmployees = async () => {
     try {
-      const { data, error } = await supabase
-        .from("employees")
-        .select("id, name, color")
-        .eq("business_id", business.id)
-        .eq("is_active", true);
+      const { data, error } = await supabase.rpc("get_employees_for_booking", { p_business_id: business.id });
 
       if (error) throw error;
-      const employeeList = data || [];
+      const employeeList = await Promise.all((data || []).map(async employee => {
+        const group = employee.group_id ? await supabase.rpc("get_group_working_hours", { p_group_id: employee.group_id }) : null;
+        if (group?.error) throw group.error;
+        return { ...employee, working_hours: workingHours(employee.working_hours), group_hours: workingHours(group?.data) };
+      }));
       setEmployees(employeeList);
       
       // Auto-select if there's only one employee
@@ -140,6 +147,9 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
     // If there are employees, require one to be selected before loading slots
     if (employees.length > 0 && !selectedEmployee) return;
 
+    setAvailabilityLoading(true);
+    setAvailabilityError(false);
+
     try {
       // Use secure function that only returns availability data (not full booking details)
       const { data, error } = await supabase.rpc("get_booking_availability", {
@@ -149,34 +159,13 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
       });
 
       if (error) throw error;
+      setBusyAppointments(data ?? []);
 
-      // Filter by selected employee on client side
-      const filteredData = selectedEmployee
-        ? data?.filter((b: any) => b.employee_id === selectedEmployee)
-        : data;
-
-      const occupied: string[] = [];
-      filteredData?.forEach((booking: any) => {
-        const startTime = booking.booking_time;
-        const duration = booking.duration_minutes || 30;
-        const slots = Math.ceil(duration / 30);
-
-        // Mark all 30-minute slots occupied by this booking
-        const [hours, minutes] = startTime.split(':').map(Number);
-        const startMinutes = hours * 60 + minutes;
-
-        for (let i = 0; i < slots; i++) {
-          const slotMinutes = startMinutes + (i * 30);
-          const slotHours = Math.floor(slotMinutes / 60);
-          const slotMins = slotMinutes % 60;
-          const slotTime = `${slotHours.toString().padStart(2, "0")}:${slotMins.toString().padStart(2, "0")}`;
-          occupied.push(slotTime);
-        }
-      });
-
-      setBookedSlots(occupied);
     } catch (error: any) {
+      setAvailabilityError(true);
       toast.error("Greška prilikom učitavanja zauzetih termina");
+    } finally {
+      setAvailabilityLoading(false);
     }
   };
 
@@ -199,6 +188,17 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Niste prijavljeni");
+
+      const serviceToBook = services.find(s => s.id === selectedService);
+      if (!serviceToBook) throw new Error("Odabrana usluga više nije dostupna.");
+      const { data: freshBusy, error: availabilityCheckError } = await supabase.rpc("get_booking_availability", {
+        p_business_id: business.id, p_start_date: format(selectedDate, "yyyy-MM-dd"), p_end_date: format(selectedDate, "yyyy-MM-dd"),
+      });
+      if (availabilityCheckError) throw new Error("Slobodan termin nije moguće provjeriti.");
+      const freshSlots = availableAppointments({ date: format(selectedDate, "yyyy-MM-dd"), duration: serviceToBook.duration_minutes,
+        businessHours: workingHours(business.working_hours), employees: employees.filter(e => e.id === selectedEmployee), bookings: freshBusy ?? [],
+        from: selectedTime, to: selectedTime, nowDate: formatInTimeZone(new Date(), "Europe/Zagreb", "yyyy-MM-dd"), nowTime: formatInTimeZone(new Date(), "Europe/Zagreb", "HH:mm") });
+      if (!freshSlots.some(s => s.time === selectedTime)) { setBusyAppointments(freshBusy ?? []); setSelectedTime(""); throw new Error("Termin više nije slobodan. Odaberite drugi termin."); }
 
       // Get client profile
       const { data: clientProfile } = await supabase
@@ -298,64 +298,11 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
 
   const selectedServiceData = services.find((s) => s.id === selectedService);
 
-  const getAvailableSlots = () => {
-    if (!selectedServiceData || !selectedDate) return [];
-
-    // Get working hours for the selected day
-    const dayNames = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-    const dayName = dayNames[selectedDate.getDay()];
-    const workingHoursForDay = business.working_hours?.[dayName];
-
-    if (!workingHoursForDay || workingHoursForDay === "closed") {
-      return [];
-    }
-
-    // Parse working hours (e.g., "09:00-17:00")
-    const [startTime, endTime] = workingHoursForDay.split("-");
-    const [startHour, startMin] = startTime.split(":").map(Number);
-    const [endHour, endMin] = endTime.split(":").map(Number);
-    const startMinutes = startHour * 60 + startMin;
-    const endMinutes = endHour * 60 + endMin;
-
-    const serviceDuration = selectedServiceData.duration_minutes;
-    const slotsNeeded = Math.ceil(serviceDuration / 30);
-
-    // Check if selected date is today
-    const now = new Date();
-    const isToday = selectedDate.toDateString() === now.toDateString();
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-
-    return timeSlots.filter((slot) => {
-      const [hours, minutes] = slot.split(':').map(Number);
-      const slotStartMinutes = hours * 60 + minutes;
-      const slotEndMinutes = slotStartMinutes + serviceDuration;
-
-      // If today, filter out past time slots
-      if (isToday && slotStartMinutes <= currentMinutes) {
-        return false;
-      }
-
-      // Check if slot is within working hours
-      if (slotStartMinutes < startMinutes || slotEndMinutes > endMinutes) {
-        return false;
-      }
-
-      // Check if this slot and all subsequent required slots are available
-      for (let i = 0; i < slotsNeeded; i++) {
-        const checkMinutes = slotStartMinutes + (i * 30);
-        const checkHours = Math.floor(checkMinutes / 60);
-        const checkMins = checkMinutes % 60;
-        const checkTime = `${checkHours.toString().padStart(2, "0")}:${checkMins.toString().padStart(2, "0")}`;
-        
-        if (bookedSlots.includes(checkTime)) {
-          return false;
-        }
-      }
-      return true;
-    });
-  };
-
-  const availableSlots = getAvailableSlots();
+  const availableSlots = selectedDate && selectedServiceData ? availableAppointments({
+    date: format(selectedDate, "yyyy-MM-dd"), duration: selectedServiceData.duration_minutes,
+    businessHours: workingHours(business.working_hours), employees: employees.filter(e => e.id === selectedEmployee), bookings: busyAppointments,
+    from: "00:00", to: "23:59", nowDate: formatInTimeZone(new Date(), "Europe/Zagreb", "yyyy-MM-dd"), nowTime: formatInTimeZone(new Date(), "Europe/Zagreb", "HH:mm"),
+  }).map(s => s.time) : [];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -478,7 +425,7 @@ const BookingDialog = ({ open, onOpenChange, business }: BookingDialogProps) => 
             />
           </div>
 
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={loading || availabilityLoading || availabilityError || !availableSlots.includes(selectedTime)}>
             {loading ? "Spremanje..." : "Potvrdi rezervaciju"}
           </Button>
         </form>

@@ -2,7 +2,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import BusinessList from "./BusinessList";
 import ClientBookingsCalendar from "./ClientBookingsCalendar";
 import BookingsArchive from "./BookingsArchive";
-import { Calendar, Store, Archive } from "lucide-react";
+import AppointmentRecommendations from "./AppointmentRecommendations";
+import { Calendar, Store, Archive, Sparkles } from "lucide-react";
 
 const ClientDashboard = () => {
   return (
@@ -13,7 +14,12 @@ const ClientDashboard = () => {
       </div>
 
       <Tabs defaultValue="businesses" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="recommendations" className="gap-2">
+            <Sparkles className="w-4 h-4 hidden sm:inline" />
+            <span className="hidden sm:inline">AI preporuke</span>
+            <span className="sm:hidden">AI</span>
+          </TabsTrigger>
           <TabsTrigger value="businesses" className="gap-2">
             <Store className="w-4 h-4 hidden sm:inline" />
             <span className="hidden sm:inline">Pružatelji</span>
@@ -31,6 +37,9 @@ const ClientDashboard = () => {
           </TabsTrigger>
         </TabsList>
         
+        <TabsContent value="recommendations" className="mt-6">
+          <AppointmentRecommendations />
+        </TabsContent>
         <TabsContent value="businesses" className="mt-6">
           <BusinessList />
         </TabsContent>

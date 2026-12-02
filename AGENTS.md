@@ -5,3 +5,5 @@
 - Record actual completed-booking material usage through the owner-authorized atomic RPC; reconcile against historical signed transactions instead of deducting norms again, so retries and corrections keep stock accurate.
 - Load returning-client suggestions only from business-scoped booking history and existing owner-authorized client lookups; parse manual contact headers in the shared returning-clients module to avoid exposing unrelated profiles or copying appointment notes.
 - Keep platform pricing and company details in the shared platform-info module and render legal/contact details through SiteFooter so public, registration and signed-in views stay consistent.
+- Rank service descriptions with AI Gateway embeddings only in an authenticated edge function; never send booking or client details to the model, and derive suggested slots from live availability RPCs.
+- Share exact appointment-overlap and employee/group opening-hours logic between recommendations and booking; use Europe/Zagreb time and recheck availability before booking submission.
