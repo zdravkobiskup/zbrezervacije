@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Dodati AI preporuke pružatelja i slobodnih termina prema opisu usluge i željenom vremenu; povezati s rezervacijom i provjeriti prijavljeni tijek.
+
 - [x] Dodati podatke obrta, kontakt, završnu oznaku autorskih prava, cijenu za pružatelje i besplatno korištenje za korisnike te ugovornu napomenu o kolačićima/GDPR-u.
 - [ ] Dopuniti OIB obrta — čeka podatak korisnika.
 - [x] Označiti cijenu od 300 € s PDV-om kao godišnju; provjereno na početnoj stranici i pri registraciji, 3 testa prolaze.
