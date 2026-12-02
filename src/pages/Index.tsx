@@ -5,6 +5,8 @@ import { HeroButton } from "@/components/ui/hero-button";
 import { Calendar, Users, Clock, Star } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import logo from "@/assets/logo.png";
+import SiteFooter from "@/components/SiteFooter";
+import { platformPriceLabel } from "@/lib/platform-info";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -117,6 +119,24 @@ const Index = () => {
         </div>
       </section>
 
+      <section className="bg-background py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="mb-8 text-center text-3xl font-bold">Cijena korištenja platforme</h2>
+          <div className="mx-auto grid max-w-3xl gap-8 md:grid-cols-2">
+            <div className="space-y-3 border-t-2 border-primary pt-6">
+              <h3 className="text-xl font-semibold">Za pružatelje usluga</h3>
+              <p className="text-3xl font-bold text-primary">{platformPriceLabel("business")}</p>
+              <p className="text-sm text-muted-foreground">Za ugovor i informacije obratite nam se putem kontakta u nastavku.</p>
+            </div>
+            <div className="space-y-3 border-t-2 border-secondary pt-6">
+              <h3 className="text-xl font-semibold">Za korisnike</h3>
+              <p className="text-3xl font-bold text-foreground">{platformPriceLabel("client")}</p>
+              <p className="text-sm text-muted-foreground">Korištenje platforme je besplatno. Rezervirane usluge naplaćuje pružatelj prema svom cjeniku.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-24 bg-gradient-hero">
         <div className="container mx-auto px-4 text-center space-y-8">
@@ -127,17 +147,12 @@ const Index = () => {
             Pridružite se tisućama zadovoljnih korisnika koji koriste ZB rezervacije
           </p>
           <HeroButton variant="secondary" onClick={() => navigate("/auth")}>
-            Registrirajte se besplatno
+            Registrirajte se
           </HeroButton>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 border-t bg-card">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>© 2026 ZB rezervacije. Sva prava pridržana.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

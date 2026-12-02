@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Dodati podatke obrta, kontakt, završnu oznaku autorskih prava, cijenu za pružatelje i besplatno korištenje za korisnike te ugovornu napomenu o kolačićima/GDPR-u.
+- [ ] Dopuniti OIB obrta — čeka podatak korisnika.
+- [ ] Navesti razdoblje naplate cijene 300 € s PDV-om — čeka odgovor korisnika.
+
 - [x] Automatski predložiti ranije klijente od prvog slova i popuniti dostupne kontakte; 4 testa i provjera odabira na probnim podacima prolaze, stvarni salon nije dostupan prijavljenom računu.
 
 - [x] Logo (concept 2 "zb sat") + favicon postavljeni, naslovi prebačeni na ZB rezervacije

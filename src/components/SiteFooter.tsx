@@ -1,0 +1,29 @@
+import { Mail } from "lucide-react";
+import { platformInfo } from "@/lib/platform-info";
+
+export default function SiteFooter() {
+  return (
+    <footer className="w-full border-t bg-card py-8">
+      <div className="container mx-auto space-y-6 px-4">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-2 text-sm">
+            <h2 className="font-semibold text-foreground">Kontakt i podaci obrta</h2>
+            <p className="text-muted-foreground">{platformInfo.companyName}</p>
+            <p className="text-muted-foreground">vl. {platformInfo.owner}</p>
+            <a className="inline-flex items-center gap-2 break-all text-primary underline-offset-4 hover:underline" href={`mailto:${platformInfo.email}`}>
+              <Mail className="h-4 w-4 shrink-0" />
+              {platformInfo.email}
+            </a>
+          </div>
+          <div className="space-y-2 text-sm">
+            <h2 className="font-semibold text-foreground">Kolačići i zaštita osobnih podataka (GDPR)</h2>
+            <p className="max-w-xl text-muted-foreground">
+              Pitanja kolačića i zaštite osobnih podataka (GDPR) za pružatelje usluga uređuju se pri potpisivanju ugovora.
+            </p>
+          </div>
+        </div>
+        <p className="border-t pt-6 text-center text-sm text-muted-foreground">{platformInfo.copyright}</p>
+      </div>
+    </footer>
+  );
+}

@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import SiteFooter from "@/components/SiteFooter";
+import { platformPriceLabel } from "@/lib/platform-info";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -247,7 +249,7 @@ const Auth = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-4">
+    <div className="min-h-screen flex flex-col items-center justify-center gap-8 bg-gradient-hero p-4">
       <Card className="w-full max-w-md shadow-large">
         <CardHeader className="space-y-2">
           <CardTitle className="text-3xl text-center">ZB rezervacije</CardTitle>
@@ -352,6 +354,9 @@ const Auth = () => {
                       </Label>
                     </div>
                   </RadioGroup>
+                  <p className="text-sm text-muted-foreground">
+                    Korištenje platforme: {platformPriceLabel(userType)}.
+                  </p>
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Učitavanje..." : "Registriraj se"}
@@ -361,6 +366,7 @@ const Auth = () => {
           </Tabs>
         </CardContent>
       </Card>
+      <SiteFooter />
     </div>
   );
 };

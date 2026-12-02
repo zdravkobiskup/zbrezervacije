@@ -7,6 +7,7 @@ import BusinessDashboard from "@/components/BusinessDashboard";
 import ClientDashboard from "@/components/ClientDashboard";
 import AdminDashboard from "@/components/AdminDashboard";
 import NotificationBell from "@/components/NotificationBell";
+import SiteFooter from "@/components/SiteFooter";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -77,7 +78,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className="flex min-h-screen flex-col bg-muted/30">
       <header className="border-b bg-card shadow-soft">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
@@ -97,9 +98,10 @@ const Dashboard = () => {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto flex-1 px-4 py-8">
         {renderDashboard()}
       </main>
+      <SiteFooter />
     </div>
   );
 };
