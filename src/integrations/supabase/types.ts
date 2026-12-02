@@ -28,6 +28,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           booking_time: string
@@ -101,6 +102,7 @@ export type Database = {
           updated_at: string | null
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category: string
@@ -142,6 +144,7 @@ export type Database = {
           updated_at: string
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -189,6 +192,7 @@ export type Database = {
           updated_at: string | null
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           color?: string
@@ -246,6 +250,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -270,6 +275,7 @@ export type Database = {
           quantity_change: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -317,6 +323,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -367,6 +374,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -407,6 +415,7 @@ export type Database = {
           phone: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -438,6 +447,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string | null
@@ -468,6 +478,7 @@ export type Database = {
           quantity_needed: number
           service_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -514,6 +525,7 @@ export type Database = {
           sale_price: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           business_id: string
@@ -566,6 +578,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -594,6 +607,7 @@ export type Database = {
           name: string | null
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category?: string | null
@@ -696,7 +710,7 @@ export type Database = {
       }
       get_group_working_hours: { Args: { p_group_id: string }; Returns: Json }
       get_public_businesses: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           category: string
