@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 import { platformInfo } from "@/lib/platform-info";
 
 export default function SiteFooter() {
@@ -20,6 +21,7 @@ export default function SiteFooter() {
             <p className="max-w-xl text-muted-foreground">
               Pitanja kolačića i zaštite osobnih podataka (GDPR) za pružatelje usluga uređuju se pri potpisivanju ugovora.
             </p>
+            <Link to="/privatnost" className="inline-block text-primary underline-offset-4 hover:underline">Pravila privatnosti i kolačića</Link>
           </div>
         </div>
         <p className="border-t pt-6 text-center text-sm text-muted-foreground">{platformInfo.copyright}</p>

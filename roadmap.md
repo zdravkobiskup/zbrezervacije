@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Dodati jedinstven izbor kolačića pri otvaranju, povezano mjerenje, trajne postavke i pravila privatnosti; provjeriti odabire i mobilni prikaz.
+
 - [x] Dodati AI preporuke pružatelja i slobodnih termina prema opisu usluge i željenom vremenu; provjeren stvarni prijavljeni AI poziv, podudaranje usluge, slobodni termini, popunjena rezervacija i prazan rezultat za nepovezanu uslugu; 5 testova prolazi. Nije slana probna rezervacija stvarnom pružatelju.
 
 - [x] Dodati podatke obrta, kontakt, završnu oznaku autorskih prava, cijenu za pružatelje i besplatno korištenje za korisnike te ugovornu napomenu o kolačićima/GDPR-u.
