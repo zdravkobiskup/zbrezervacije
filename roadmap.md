@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Dodati AI preporuke pružatelja i slobodnih termina prema opisu usluge i željenom vremenu; povezati s rezervacijom i provjeriti prijavljeni tijek.
+- [x] Dodati AI preporuke pružatelja i slobodnih termina prema opisu usluge i željenom vremenu; provjeren stvarni prijavljeni AI poziv, podudaranje usluge, slobodni termini, popunjena rezervacija i prazan rezultat za nepovezanu uslugu; 5 testova prolazi. Nije slana probna rezervacija stvarnom pružatelju.
 
 - [x] Dodati podatke obrta, kontakt, završnu oznaku autorskih prava, cijenu za pružatelje i besplatno korištenje za korisnike te ugovornu napomenu o kolačićima/GDPR-u.
 - [ ] Dopuniti OIB obrta — čeka podatak korisnika.

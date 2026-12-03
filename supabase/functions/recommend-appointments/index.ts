@@ -1,7 +1,7 @@
 import type {} from "../_shared/ai-gateway/models.d.ts";
 import { generateEmbeddings, streamResponse, GatewayError } from "npm:@lovable.dev/ai-gateway";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
 import { z } from "npm:zod@3";
 import { formatInTimeZone } from "npm:date-fns-tz@3.2.0";
 import { availableAppointments, cosineSimilarity, workingHours } from "../_shared/appointment-slots.ts";

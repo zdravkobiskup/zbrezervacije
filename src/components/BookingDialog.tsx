@@ -56,18 +56,20 @@ const BookingDialog = ({ open, onOpenChange, business, initialBooking }: Booking
   const [busyAppointments, setBusyAppointments] = useState<BusyAppointment[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(true);
   const [availabilityError, setAvailabilityError] = useState(false);
+  const [employeesLoading, setEmployeesLoading] = useState(true);
+  const [employeesError, setEmployeesError] = useState(false);
 
   useEffect(() => {
     if (open) {
-      if (initialBooking) {
-        setSelectedService(initialBooking.serviceId);
-        setSelectedEmployee(initialBooking.employeeId ?? "");
-        setSelectedDate(new Date(`${initialBooking.date}T12:00:00`));
-        setSelectedTime(initialBooking.time);
-      }
-      loadServices();
-      loadEmployees();
       setBusyAppointments([]);
+      Promise.all([loadServices(), loadEmployees()]).then(() => {
+        if (initialBooking) {
+          setSelectedService(initialBooking.serviceId);
+          setSelectedEmployee(initialBooking.employeeId ?? "");
+          setSelectedDate(new Date(`${initialBooking.date}T12:00:00`));
+          setSelectedTime(initialBooking.time);
+        }
+      });
     }
   }, [open, business.id]);
 
@@ -121,6 +123,8 @@ const BookingDialog = ({ open, onOpenChange, business, initialBooking }: Booking
   };
 
   const loadEmployees = async () => {
+    setEmployeesLoading(true);
+    setEmployeesError(false);
     try {
       const { data, error } = await supabase.rpc("get_employees_for_booking", { p_business_id: business.id });
 
@@ -137,7 +141,11 @@ const BookingDialog = ({ open, onOpenChange, business, initialBooking }: Booking
         setSelectedEmployee(employeeList[0].id);
       }
     } catch (error: any) {
+      setEmployeesError(true);
       console.error("Error loading employees:", error);
+      toast.error("Radno vrijeme zaposlenika nije moguće učitati.");
+    } finally {
+      setEmployeesLoading(false);
     }
   };
 
@@ -425,7 +433,7 @@ const BookingDialog = ({ open, onOpenChange, business, initialBooking }: Booking
             />
           </div>
 
-          <Button type="submit" className="w-full" disabled={loading || availabilityLoading || availabilityError || !availableSlots.includes(selectedTime)}>
+          <Button type="submit" className="w-full" disabled={loading || employeesLoading || employeesError || availabilityLoading || availabilityError || !availableSlots.includes(selectedTime)}>
             {loading ? "Spremanje..." : "Potvrdi rezervaciju"}
           </Button>
         </form>
