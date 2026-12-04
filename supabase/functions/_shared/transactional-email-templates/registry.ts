@@ -18,8 +18,10 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 import { template as bookingNotification } from './booking-notification.tsx'
+import { template as contactNotification } from './contact-notification.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'contact-notification': contactNotification,
   'booking-notification': bookingNotification,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,

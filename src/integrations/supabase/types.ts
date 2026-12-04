@@ -135,6 +135,40 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          notification_status: string
+          sender_hash: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id: string
+          message: string
+          name: string
+          notification_status?: string
+          sender_hash: string
+          subject: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          notification_status?: string
+          sender_hash?: string
+          subject?: string
+        }
+        Relationships: []
+      }
       employee_groups: {
         Row: {
           business_id: string
@@ -741,6 +775,17 @@ export type Database = {
           p_quantity: number
         }
         Returns: number
+      }
+      submit_contact: {
+        Args: {
+          p_email: string
+          p_id: string
+          p_message: string
+          p_name: string
+          p_sender_hash: string
+          p_subject: string
+        }
+        Returns: string
       }
     }
     Enums: {
