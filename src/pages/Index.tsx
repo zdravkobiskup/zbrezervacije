@@ -125,7 +125,12 @@ const Index = () => {
           <div className="mx-auto grid max-w-3xl gap-8 md:grid-cols-2">
             <div className="space-y-3 border-t-2 border-primary pt-6">
               <h3 className="text-xl font-semibold">Za pružatelje usluga</h3>
+              <p className="text-sm text-muted-foreground">Trenutna godišnja cijena</p>
               <p className="text-3xl font-bold text-primary">{platformPriceLabel("business")}</p>
+              <div className="space-y-1 text-sm">
+                <p className="text-muted-foreground">Bazna cijena na datum aktiviranja aplikacije</p>
+                <p className="font-semibold text-foreground">{platformPriceLabel("business", "base")}</p>
+              </div>
               <p className="text-sm text-muted-foreground">Za ugovor i informacije obratite nam se putem kontakta u nastavku.</p>
             </div>
             <div className="space-y-3 border-t-2 border-secondary pt-6">

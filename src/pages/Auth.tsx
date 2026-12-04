@@ -357,6 +357,11 @@ const Auth = () => {
                   <p className="text-sm text-muted-foreground">
                     Korištenje platforme: {platformPriceLabel(userType)}.
                   </p>
+                  {userType === "business" && (
+                    <p className="text-sm text-muted-foreground">
+                      Bazna cijena na datum aktiviranja aplikacije: {platformPriceLabel("business", "base")}.
+                    </p>
+                  )}
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Učitavanje..." : "Registriraj se"}

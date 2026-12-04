@@ -12,6 +12,15 @@ test("provider price is billed annually", () => {
   expect(platformInfo.providerBillingPeriod).toBe("year");
 });
 
+test("provider base price is 300 euros including VAT", () => {
+  expect(platformInfo.providerBasePriceEur).toBe(300);
+  expect(platformInfo.vatIncluded).toBe(true);
+});
+
+test("provider base price uses application activation as its reference", () => {
+  expect(platformInfo.providerBasePriceReference).toBe("application_activation");
+});
+
 test("client platform use is free", () => {
   expect(platformInfo.clientPriceEur).toBe(0);
   expect(platformPriceLabel("client")).toBe("Besplatno");
