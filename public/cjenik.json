@@ -1,0 +1,37 @@
+{
+  "name": "ZB rezervacije",
+  "currency": "EUR",
+  "company": {
+    "name": "ZB consulting, obrt za poslovno savjetovanje",
+    "owner": "Zdravko Biškup",
+    "email": "zdravko@zbconsulting.hr"
+  },
+  "items": [
+    {
+      "id": "provider-annual",
+      "audience": "business",
+      "name": "Godišnje korištenje platforme za pružatelje usluga",
+      "billing_period": "year",
+      "vat_included": true,
+      "current_price": 300,
+      "base_price": 300,
+      "base_price_reference": "application_activation",
+      "base_price_date": null,
+      "sale_price": null,
+      "lowest_price_30d": null
+    },
+    {
+      "id": "client-free",
+      "audience": "client",
+      "name": "Korištenje platforme za korisnike",
+      "billing_period": null,
+      "vat_included": true,
+      "current_price": 0,
+      "base_price": null,
+      "base_price_reference": null,
+      "base_price_date": null,
+      "sale_price": null,
+      "lowest_price_30d": null
+    }
+  ]
+}

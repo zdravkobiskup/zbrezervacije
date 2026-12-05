@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Store, Users, Calendar, Shield, Mail, Phone, MapPin } from "lucide-react";
+import { Store, Users, Calendar, Shield, Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import { format } from "date-fns";
 import { hr } from "date-fns/locale";
 
@@ -37,11 +37,14 @@ interface BookingStats {
   cancelled: number;
 }
 
+interface ContactSubmission { id: string; created_at: string; name: string; email: string; subject: string; message: string; notification_status: string }
+
 const AdminDashboard = () => {
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [bookingStats, setBookingStats] = useState<BookingStats>({ total: 0, pending: 0, confirmed: 0, cancelled: 0 });
   const [loading, setLoading] = useState(true);
+  const [contacts, setContacts] = useState<ContactSubmission[]>([]);
 
   useEffect(() => {
     loadData();
@@ -94,6 +97,14 @@ const AdminDashboard = () => {
         cancelled: bookingsData?.filter(b => b.status === "cancelled").length || 0,
       };
       setBookingStats(stats);
+
+      const { data: contactData, error: contactError } = await supabase
+        .from("contact_submissions")
+        .select("id, created_at, name, email, subject, message, notification_status")
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (contactError) throw contactError;
+      setContacts(contactData || []);
 
     } catch (error: any) {
       toast.error("Greška prilikom učitavanja podataka");
@@ -188,7 +199,20 @@ const AdminDashboard = () => {
             <Users className="w-4 h-4" />
             Korisnici
           </TabsTrigger>
+          <TabsTrigger value="contacts" className="gap-2">
+            <MessageSquare className="w-4 h-4" />
+            Upiti
+          </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="contacts" className="mt-6 space-y-4">
+          {contacts.length === 0 ? <Card><CardContent className="py-8 text-center text-muted-foreground">Još nema kontaktnih upita</CardContent></Card> : contacts.map(contact => (
+            <Card key={contact.id}>
+              <CardHeader><CardTitle className="text-lg">{contact.subject}</CardTitle><CardDescription>{contact.name} · <a className="underline" href={`mailto:${contact.email}`}>{contact.email}</a> · {format(new Date(contact.created_at), "PPPp", { locale: hr })}</CardDescription></CardHeader>
+              <CardContent className="space-y-3"><p className="whitespace-pre-wrap break-words">{contact.message}</p><Badge variant={contact.notification_status === "sent" ? "default" : "secondary"}>{contact.notification_status === "sent" ? "Obavijest poslana" : "Obavijest nije poslana"}</Badge></CardContent>
+            </Card>
+          ))}
+        </TabsContent>
 
         <TabsContent value="businesses" className="mt-6">
           <div className="space-y-4">

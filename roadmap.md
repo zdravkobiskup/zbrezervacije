@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Dodati javni strojno čitljiv cjenik u JSON i CSV obliku s baznom i trenutnom godišnjom cijenom.
-- [ ] Dodati kontaktni obrazac, zaštićeno spremanje upita, pregled za administratora i obavijest vlasniku; provjeriti stvarno probno slanje.
+- [x] Dodati javni strojno čitljiv cjenik u JSON i CSV obliku s baznom i trenutnom godišnjom cijenom.
+- [x] Dodati kontaktni obrazac, zaštićeno spremanje upita, pregled za administratora i obavijest vlasniku; probni upit spremljen, e-pošta poslana, probni zapis obrisan.
 
 - [x] Dodati baznu godišnju cijenu platforme od 300 € s PDV-om na datum aktiviranja aplikacije, uz trenutnu cijenu na početnoj stranici i pri registraciji pružatelja.
 

@@ -15,6 +15,11 @@ export default function SiteFooter() {
               <Mail className="h-4 w-4 shrink-0" />
               {platformInfo.email}
             </a>
+            <div className="flex flex-wrap gap-4 pt-1">
+              <Link to="/kontakt" className="text-primary underline-offset-4 hover:underline">Kontaktni obrazac</Link>
+              <a href="/cjenik.json" className="text-primary underline-offset-4 hover:underline">Cjenik JSON</a>
+              <a href="/cjenik.csv" className="text-primary underline-offset-4 hover:underline">Cjenik CSV</a>
+            </div>
           </div>
           <div className="space-y-2 text-sm">
             <h2 className="font-semibold text-foreground">Kolačići i zaštita osobnih podataka (GDPR)</h2>
