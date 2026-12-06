@@ -1,6 +1,6 @@
 /// <reference types="bun" />
 import { expect, test } from "bun:test";
-import { platformInfo, platformPriceLabel } from "./platform-info";
+import { platformInfo, platformBasePriceDateLabel, platformPriceLabel, platformPriceList } from "./platform-info";
 
 test("provider platform price is 300 euros including VAT", () => {
   expect(platformInfo.providerPriceEur).toBe(300);
@@ -19,6 +19,12 @@ test("provider base price is 300 euros including VAT", () => {
 
 test("provider base price uses application activation as its reference", () => {
   expect(platformInfo.providerBasePriceReference).toBe("application_activation");
+});
+
+test("provider base price is dated 01.12.2026", () => {
+  expect(platformInfo.providerBasePriceDate).toBe("2026-12-01");
+  expect(platformBasePriceDateLabel()).toBe("01.12.2026.");
+  expect(platformPriceList().items[0].base_price_date).toBe("2026-12-01");
 });
 
 test("client platform use is free", () => {

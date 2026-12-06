@@ -6,7 +6,7 @@ import { Calendar, Users, Clock, Star } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import logo from "@/assets/logo.png";
 import SiteFooter from "@/components/SiteFooter";
-import { platformPriceLabel } from "@/lib/platform-info";
+import { platformBasePriceDateLabel, platformPriceLabel } from "@/lib/platform-info";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -128,7 +128,7 @@ const Index = () => {
               <p className="text-sm text-muted-foreground">Trenutna godišnja cijena</p>
               <p className="text-3xl font-bold text-primary">{platformPriceLabel("business")}</p>
               <div className="space-y-1 text-sm">
-                <p className="text-muted-foreground">Bazna cijena na datum aktiviranja aplikacije</p>
+                <p className="text-muted-foreground">Bazna cijena na datum aktiviranja aplikacije ({platformBasePriceDateLabel()})</p>
                 <p className="font-semibold text-foreground">{platformPriceLabel("business", "base")}</p>
               </div>
               <p className="text-sm text-muted-foreground">Za ugovor i informacije obratite nam se putem kontakta u nastavku.</p>

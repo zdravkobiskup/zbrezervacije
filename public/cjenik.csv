@@ -1,3 +1,3 @@
 ﻿"id","audience","name","billing_period","vat_included","current_price","base_price","base_price_reference","base_price_date","sale_price","lowest_price_30d"
-"provider-annual","business","Godišnje korištenje platforme za pružatelje usluga","year","true","300","300","application_activation","","",""
+"provider-annual","business","Godišnje korištenje platforme za pružatelje usluga","year","true","300","300","application_activation","2026-12-01","",""
 "client-free","client","Korištenje platforme za korisnike","","true","0","","","","",""

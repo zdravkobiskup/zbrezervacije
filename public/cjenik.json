@@ -16,7 +16,7 @@
       "current_price": 300,
       "base_price": 300,
       "base_price_reference": "application_activation",
-      "base_price_date": null,
+      "base_price_date": "2026-12-01",
       "sale_price": null,
       "lowest_price_30d": null
     },

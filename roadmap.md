@@ -4,6 +4,7 @@
 - [x] Dodati kontaktni obrazac, zaštićeno spremanje upita, pregled za administratora i obavijest vlasniku; probni upit spremljen, e-pošta poslana, probni zapis obrisan.
 
 - [x] Dodati baznu godišnju cijenu platforme od 300 € s PDV-om na datum aktiviranja aplikacije, uz trenutnu cijenu na početnoj stranici i pri registraciji pružatelja.
+- [x] Upisati datum bazne cijene 01.12.2026. u cjenik (JSON/CSV), početnu stranicu i registraciju; 6 testova prolazi.
 
 - [x] Dodati jedinstven izbor kolačića pri otvaranju, povezano mjerenje, trajne postavke i pravila privatnosti; provjereni odabiri, pamćenje izbora, čitanje pravila, stranica 404 i mobilni prikaz.
 

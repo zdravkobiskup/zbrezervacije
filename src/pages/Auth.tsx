@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import SiteFooter from "@/components/SiteFooter";
-import { platformPriceLabel } from "@/lib/platform-info";
+import { platformBasePriceDateLabel, platformPriceLabel } from "@/lib/platform-info";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -359,7 +359,7 @@ const Auth = () => {
                   </p>
                   {userType === "business" && (
                     <p className="text-sm text-muted-foreground">
-                      Bazna cijena na datum aktiviranja aplikacije: {platformPriceLabel("business", "base")}.
+                      Bazna cijena na datum aktiviranja aplikacije ({platformBasePriceDateLabel()}): {platformPriceLabel("business", "base")}.
                     </p>
                   )}
                 </div>
