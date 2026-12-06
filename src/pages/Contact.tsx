@@ -48,6 +48,7 @@ export default function Contact() {
           <p className="flex gap-4 pt-2"><a className="text-primary underline" href="/cjenik.json">Cjenik JSON</a><a className="text-primary underline" href="/cjenik.csv">Cjenik CSV</a></p>
         </div>
         <p className="text-sm text-muted-foreground">Možete pisati i izravno na <a className="text-primary underline" href={`mailto:${platformInfo.email}`}>{platformInfo.email}</a>.</p>
+        <p className="text-sm text-muted-foreground">{platformInfo.companyName}, vl. {platformInfo.owner}, OIB {platformInfo.oib}.</p>
       </section>
       <section className="border-t-2 border-primary pt-6">
         {sent && <p role="status" className="mb-6 rounded-lg bg-muted p-4 font-medium">Hvala, upit je zaprimljen. Odgovorit ćemo vam na unesenu e-poštu.</p>}

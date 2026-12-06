@@ -11,6 +11,7 @@ export default function SiteFooter() {
             <h2 className="font-semibold text-foreground">Kontakt i podaci obrta</h2>
             <p className="text-muted-foreground">{platformInfo.companyName}</p>
             <p className="text-muted-foreground">vl. {platformInfo.owner}</p>
+            <p className="text-muted-foreground">OIB: {platformInfo.oib}</p>
             <a className="inline-flex items-center gap-2 break-all text-primary underline-offset-4 hover:underline" href={`mailto:${platformInfo.email}`}>
               <Mail className="h-4 w-4 shrink-0" />
               {platformInfo.email}

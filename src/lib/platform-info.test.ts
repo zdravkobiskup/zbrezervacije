@@ -27,6 +27,11 @@ test("provider base price is dated 01.12.2026", () => {
   expect(platformPriceList().items[0].base_price_date).toBe("2026-12-01");
 });
 
+test("company OIB is published with the business details", () => {
+  expect(platformInfo.oib).toBe("80530679019");
+  expect(platformPriceList().company.oib).toBe("80530679019");
+});
+
 test("client platform use is free", () => {
   expect(platformInfo.clientPriceEur).toBe(0);
   expect(platformPriceLabel("client")).toBe("Besplatno");
