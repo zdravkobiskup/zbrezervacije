@@ -223,7 +223,7 @@ const ManualBookingDialog = ({
 
       // Filter by selected employee on client side
       const filteredData = (selectedEmployee && selectedEmployee !== "any")
-        ? data?.filter((b: any) => b.employee_id === selectedEmployee)
+        ? data?.filter((b: any) => !b.employee_id || b.employee_id === selectedEmployee)
         : data;
 
       const occupied: string[] = [];
